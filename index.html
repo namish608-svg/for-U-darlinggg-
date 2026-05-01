@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Navyaa 💗</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffd1dc, #ffe4e1, #fad0c4);
+}
+
+/* PAGES */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+/* CARD (fixes text visibility) */
+.card {
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 25px;
+    text-align: center;
+    color: #ff3366;
+    width: 85%;
+    max-width: 360px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.6);
+}
+
+h1 {
+    color: #ff2e63;
+}
+
+p {
+    font-size: 1.1em;
+}
+
+/* BUTTONS */
+button {
+    padding: 10px 18px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #ff4d6d;
+    cursor: pointer;
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: absolute;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<iframe id="music"
+width="0" height="0"
+src="https://www.youtube.com/embed/GCdwKhTtNNw?loop=1&playlist=GCdwKhTtNNw"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+    <div class="card">
+        <h1>This is for you 💗</h1>
+        <p>Navyaa… my darling 🫶</p>
+        <button onclick="nextPage(2)">Tap to continue 💌</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+    <div class="card">
+        <h1>I Love You ❤️</h1>
+        <p>
+            I really really love you 🥺<br><br>
+            You make my days brighter ✨<br>
+            You make everything feel better 💞<br><br>
+            And honestly…<br>
+            I’d choose you every single time ♾️
+        </p>
+        <button onclick="nextPage(3)">Next 😚</button>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+    <div class="card">
+        <h1>Do you want something special? 😏</h1>
+        <button onclick="showHug()">Yes 💖</button>
+
+        <p id="hugText" style="display:none; margin-top:15px;">
+            🤗 Sending you the biggest virtual hug 💗<br>
+            Come hereeeee 🫂✨
+        </p>
+
+        <button onclick="nextPage(4)">Next 💌</button>
+    </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+    <div class="card">
+        <h1>Thank You 💗</h1>
+        <p>
+            Thank you for being in my life 🫶<br><br>
+
+            Thank you for your smile,<br>
+            your time,<br>
+            your presence ✨<br><br>
+
+            You make my life better just by existing 💞<br><br>
+
+            I’m really lucky to have you 🥺<br><br>
+
+            And no matter what happens…<br>
+            I’ll always care about you ❤️<br><br>
+
+            — Yours always ♾️
+        </p>
+    </div>
+</div>
+
+<script>
+// PAGE SWITCH + MUSIC
+let musicStarted = false;
+
+function nextPage(n) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("p" + n).classList.add("active");
+
+    if (n === 2 && !musicStarted) {
+        startMusic();
+        musicStarted = true;
+    }
+}
+
+function startMusic() {
+    let iframe = document.getElementById("music");
+    iframe.src += "&autoplay=1&mute=0";
+}
+
+// HUG
+function showHug() {
+    document.getElementById("hugText").style.display = "block";
+}
+
+// HEARTS
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 15) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
